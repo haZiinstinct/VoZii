@@ -2,7 +2,7 @@
 
 from src.fonts import load_brand_fonts
 
-# haZii Brand Colors (live abgeglichen mit hazii.org, 2026-06)
+# haZii Brand Colors (live abgeglichen mit hazii.de, 2026-06)
 BRAND = {
     "bg": "#0a0a0f",
     "bg_darker": "#06060a",
@@ -27,7 +27,7 @@ BRAND = {
     "green": "#22c55e",
 }
 
-# Inter + JetBrains Mono (wie hazii.org), gebuendelt + privat geladen;
+# Inter + JetBrains Mono (wie hazii.de), gebuendelt + privat geladen;
 # Fallback auf Segoe UI/Consolas wenn das Laden fehlschlaegt
 FONT_BODY, FONT_MONO = load_brand_fonts()
 

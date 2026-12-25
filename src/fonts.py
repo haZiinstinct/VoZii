@@ -2,7 +2,7 @@
 
 Die TTFs (OFL-Lizenz, gebuendelt unter assets/fonts) werden per
 AddFontResourceExW mit FR_PRIVATE nur fuer diesen Prozess registriert —
-keine Installation, keine Adminrechte. hazii.org nutzt exakt diese Fonts.
+keine Installation, keine Adminrechte. hazii.de nutzt exakt diese Fonts.
 """
 
 import ctypes

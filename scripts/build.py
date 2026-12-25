@@ -18,11 +18,11 @@ VSVersionInfo(
   ),
   kids=[
     StringFileInfo([StringTable('040904B0', [
-      StringStruct('CompanyName', 'haZii.org'),
+      StringStruct('CompanyName', 'haZii.de'),
       StringStruct('FileDescription', 'VoZii — Voice-to-Text'),
       StringStruct('FileVersion', '{version}'),
       StringStruct('InternalName', 'VoZii'),
-      StringStruct('LegalCopyright', '(c) 2026 haZii.org'),
+      StringStruct('LegalCopyright', '(c) 2026 haZii.de'),
       StringStruct('OriginalFilename', 'VoZii.exe'),
       StringStruct('ProductName', 'VoZii'),
       StringStruct('ProductVersion', '{version}')])]),

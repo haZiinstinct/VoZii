@@ -354,7 +354,7 @@ class SettingsWindow:
 
                 check_async(__version__, _remember)
 
-        # Backend-Info als Pill-Badge (hazii.org-Stil)
+        # Backend-Info als Pill-Badge (hazii.de-Stil)
         badge = ctk.CTkFrame(self.root, fg_color=BRAND["card"], corner_radius=12,
                              border_width=1, border_color=BRAND["border"])
         badge.pack(anchor=_anchor(), padx=24, pady=(6, 10))
@@ -362,7 +362,7 @@ class SettingsWindow:
                                          font=(FONT_MONO, 11), text_color=BRAND["text_dim"])
         self._badge_label.pack(padx=10, pady=2)
 
-        # Credit-Fusszeile "// code: haZii.org" — zuerst gepackt (side="bottom"),
+        # Credit-Fusszeile "// code: haZii.de" — zuerst gepackt (side="bottom"),
         # sitzt daher ganz unten, der Start-Button landet darueber
         credit_bar = ctk.CTkFrame(self.root, fg_color="transparent")
         credit_bar.pack(side="bottom", pady=(0, 8))
@@ -370,7 +370,7 @@ class SettingsWindow:
                                    ("ha", BRAND["cyan"], "bold"),
                                    ("Z", BRAND["text_bright"], "bold"),
                                    ("ii", BRAND["cyan"], "bold"),
-                                   (".org", BRAND["cyan_dim"], "bold")):
+                                   (".de", BRAND["cyan_dim"], "bold")):
             lbl = ctk.CTkLabel(credit_bar, text=txt, font=(FONT_MONO, 12, weight),
                                text_color=color, cursor="hand2")
             lbl.pack(side="left")

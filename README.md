@@ -195,6 +195,6 @@ transcription.
 ## 💬 Contact & support
 
 - **Bugs / feature requests:** [GitHub Issues](https://github.com/haZiinstinct/VoZii/issues)
-- **Web:** [hazii.org](https://hazii.org) · **Email:** kontakt@hazii.org
+- **Web:** [hazii.de](https://hazii.de) · **Email:** kontakt@hazii.org
 
-<div align="center"><sub>Built by <a href="https://hazii.org">haZii</a> · <code>// code: haZii.org</code></sub></div>
+<div align="center"><sub>Built by <a href="https://hazii.de">haZii</a> · <code>// code: haZii.de</code></sub></div>

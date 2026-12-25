@@ -119,4 +119,4 @@ Bei kommerzieller Verteilung sollten die LGPL-Abhängigkeiten (pynput, pystray)
 rechtlich geprüft werden. Die LGPL erlaubt die Nutzung in proprietärer Software
 unter bestimmten Bedingungen, aber Details sollten im Einzelfall geklärt werden.
 
-Für Fragen: kontakt@hazii.org
+Für Fragen: kontakt@hazii.de

@@ -12,7 +12,7 @@ audio_device: null              # null = Systemstandard
 show_overlay: true              # Status-Anzeige unten rechts
 live_preview: true              # Text schon waehrend der Aufnahme im Overlay zeigen (aus = spart Leistung)
 auto_start: false               # Mit Windows starten (direkt in den Tray)
-post_processing_mode: "off"     # off oder correct (Korrektur via Ollama, Modell llama3.2:1b)
+post_processing_mode: "off"     # off oder correct (Korrektur via Ollama, Modell gemma4:e2b)
 performance_mode: "speed"       # speed (greedy, schnell) oder quality (Beam 5)
 initial_prompt: ""              # Eigene Begriffe (Namen, Fachwoerter) als Whisper-Kontext
 use_server: true                # whisper-server: Modell bleibt im RAM (schneller)

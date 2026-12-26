@@ -29,7 +29,7 @@ DEFAULT_CONFIG = {
     # Rechenzeit — auf schwachen Laptops abschaltbar.
     "live_preview": True,
     "auto_start": False,
-    "post_processing_mode": "off",  # off | correct (Ollama, llama3.2:1b)
+    "post_processing_mode": "off",  # off | correct (Ollama, gemma4:e2b)
     "performance_mode": "speed",
     "initial_prompt": "",
     "use_server": True,

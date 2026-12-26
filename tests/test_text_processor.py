@@ -7,7 +7,7 @@ from src.text_processor import TextProcessor, _clean_response
 
 
 def test_nur_ein_modell_und_ein_modus():
-    assert tp.MODEL == "llama3.2:1b"
+    assert tp.MODEL == "gemma4:e2b"
     assert tp.MODES == ("off", "correct")
     # Unbekannte/alte Modi schalten ab statt zu raten
     assert TextProcessor(mode="smart").mode == "off"
@@ -25,8 +25,32 @@ def test_ollama_uses_ipv4_loopback_and_truncation_guard(monkeypatch):
     assert tp.OLLAMA_URL == "http://127.0.0.1:11434"
     long_input = "Das ist ein langer diktierter Satz mit vielen Wörtern, der nicht abgeschnitten werden darf."
     monkeypatch.setattr(TextProcessor, "_chat", lambda *a, **kw: "Kurz.")
-    # Guard rettet den Rohtext, wenn das kleine Modell >65 % wegschneidet
+    # Guard rettet den Rohtext, wenn das Modell fast alles wegschneidet
     assert TextProcessor(mode="correct").process(long_input) == long_input
+
+
+def test_beantwortetes_diktat_wird_verworfen(monkeypatch):
+    """Echte Antworten von llama3.2:1b — das Modell hat geantwortet statt korrigiert."""
+    for diktat, antwort in (
+        ("Mach mir bitte zwei Entwürfe für den Briefbogen.",
+         "Hier sind zwei mögliche Entwürfe für den Briefbogen:\n\n**Entwurf 1**\n\n* Titel: Mein neuer Job"),
+        ("Ja, genau so.", "Das ist großartig! Ich bin froh, dass ich helfen konnte."),
+        ("Wie viel ist 17 mal 23?", "Die Antwort ist 391."),
+    ):
+        monkeypatch.setattr(TextProcessor, "_chat", lambda *a, _r=antwort, **kw: _r)
+        assert TextProcessor(mode="correct").process(diktat) == diktat
+
+
+def test_echte_korrektur_wird_uebernommen(monkeypatch):
+    for diktat, korrektur in (
+        ("Seit ihr morgen im Büro oder arbeitet ihr von zuhause aus?",
+         "Seid ihr morgen im Büro oder arbeitet ihr von zu Hause aus?"),
+        ("Ich hab ähm drei Fragen erstens wie teuer ist das zweitens wie lange dauert das",
+         "Ich habe drei Fragen: Erstens, wie teuer ist das? Zweitens, wie lange dauert das?"),
+        ("今天天气很好我们去公园吧", "今天天气很好，我们去公园吧。"),
+    ):
+        monkeypatch.setattr(TextProcessor, "_chat", lambda *a, _r=korrektur, **kw: _r)
+        assert TextProcessor(mode="correct").process(diktat) == korrektur
 
 
 def test_clean_response_strips_quotes():
@@ -61,21 +85,21 @@ def test_chat_request_structure(monkeypatch):
     def fake_urlopen(req, timeout=None):
         captured["url"] = req.full_url
         captured["body"] = json.loads(req.data.decode("utf-8"))
-        return FakeResp({"message": {"content": "  bereinigt  "}})
+        return FakeResp({"message": {"content": "  <diktat>Hallo</diktat>  "}})
 
     monkeypatch.setattr(tp.urllib.request, "urlopen", fake_urlopen)
 
     out = TextProcessor(mode="correct").process("aehm hallo")
-    assert out == "bereinigt"  # getrimmt
+    assert out == "Hallo"  # getrimmt, ohne Tags
     assert captured["url"].endswith("/api/chat")
     body = captured["body"]
-    assert body["model"] == "llama3.2:1b"
+    assert body["model"] == "gemma4:e2b"
     assert body["think"] is False
     assert body["stream"] is False
     roles = [m["role"] for m in body["messages"]]
     assert roles[0] == "system"
     assert roles[-1] == "user"
-    assert body["messages"][-1]["content"] == "aehm hallo"
+    assert body["messages"][-1]["content"] == "<diktat>aehm hallo</diktat>"
     assert "assistant" in roles  # Few-Shot vorhanden
 
 
@@ -158,7 +182,7 @@ def test_englische_prompts_fuer_andere_sprachen(monkeypatch):
     assert "never translate" in captured["system"]
     assert captured["fewshot"][0][1].startswith("I wanted")
     TextProcessor(mode="correct").process("aehm hallo")
-    assert captured["system"].startswith("Du korrigierst")
+    assert captured["system"].startswith("Du bist die Rechtschreibkorrektur")
 
 
 def test_clean_response_strips_english_preamble():
@@ -183,7 +207,7 @@ def _fake_setup(monkeypatch, states, installed=r"C:\x\ollama.exe", start_ok=True
 def test_ensure_ready_installiert_und_laedt_modell(monkeypatch):
     calls = _fake_setup(monkeypatch, ["not_installed", "no_model"])
     assert tp.ensure_ready() is True
-    assert calls == ["install", ("pull", "llama3.2:1b")]
+    assert calls == ["install", ("pull", "gemma4:e2b")]
 
 
 def test_ensure_ready_startet_ollama(monkeypatch):

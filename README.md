@@ -7,7 +7,7 @@
 <p><b>Local AI voice-to-text for Windows.</b><br />
 Hold a hotkey, speak, and your words are typed at the cursor — powered by
 whisper.cpp, GPU-accelerated, and <b>100&nbsp;% offline</b>. No cloud, no API keys,
-no account. One 43&nbsp;MB file.</p>
+no account. One 42&nbsp;MB file.</p>
 
 <p>
   <a href="https://github.com/haZiinstinct/VoZii/releases/latest"><img alt="Download VoZii.exe" src="https://img.shields.io/badge/%E2%AC%87%20download-VoZii.exe-00d4ff?style=for-the-badge&labelColor=0a0a0f" /></a>
@@ -33,7 +33,7 @@ IDE, a form field. Press and hold your hotkey, talk, let go: the transcription l
 right at the cursor. The Whisper model runs **on your own machine**, so nothing you
 say ever leaves it — no upload, no subscription, no waiting on a server.
 
-It ships as a **single 43&nbsp;MB `.exe`**. No Python to install, no runtime to set up.
+It ships as a **single 42&nbsp;MB `.exe`**. No Python to install, no runtime to set up.
 It's built to stay light: idle in the tray it uses **~85&nbsp;MB of RAM**. The speech model
 loads while you speak and is unloaded again after 30 minutes without dictation (or stays
 loaded permanently, if you prefer). An optional local LLM (via [Ollama](https://ollama.com))
@@ -58,7 +58,7 @@ can correct spelling and grammar — still 100&nbsp;% offline.
 - 🧠 **Optional AI correction** — a small local Ollama model fixes spelling, grammar and filler words
 - 🛡️ **Verified downloads** — models and binaries are checked against pinned SHA-256 hashes before they run
 - 🩺 **Self-healing** — a watchdog re-arms the global hotkey and reopens the microphone stream if Windows drops either, so long sessions don't need a restart
-- 📦 **Single 43&nbsp;MB file** — no installer, no dependencies, dark UI in the haZii design language
+- 📦 **Single 42&nbsp;MB file** — no installer, no dependencies, dark UI in the haZii design language
 
 ## 🖼️ Screenshots
 

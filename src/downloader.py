@@ -77,18 +77,18 @@ MODEL_SHA256 = {
 PARAKEET_MODEL = "parakeet-v3-int8"
 PARAKEET_DIR = os.path.join(MODELS_DIR, PARAKEET_MODEL)
 _HF_PARAKEET = ("https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx/resolve/"
-                "8f23f0c03c8761650bdb5b40aaf3e40d2c15f1ce")
-# Dateiname -> (SHA256, exakte Groesse); Stand 2026-10-24 (LFS-Hashes bzw.
+                "14bad591109f9512ad41f964d38c55b3c5d4a67e")
+# Dateiname -> (SHA256, exakte Groesse); Stand 2026-12-23 (LFS-Hashes bzw.
 # fuer config.json/vocab.txt selbst gehasht)
 PARAKEET_FILES = {
     "encoder-model.int8.onnx": (
-        "6139d2fa7e1b086097b277c7149725edbab89cc7c7ae64b23c741be4055aff09", 652_183_999),
+        "9aae7296cc0207f48dab8f983a8a359ec21cf7bdc224d0e70af1a817681cc441", 636_386_400),
     "decoder_joint-model.int8.onnx": (
-        "eea7483ee3d1a30375daedc8ed83e3960c91b098812127a0d99d1c8977667a70", 18_202_004),
+        "4a4a463225c6fb65618ce2d26b4a38e825a372a170b7dcbc1cd23a3e6d6dc5b0", 23_543_873),
     "vocab.txt": (
         "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d", 93_939),
     "config.json": (
-        "666903c76b9798caf2c210afd4f6cd60b08a8dbf9800ec8d7a3bc0d2148ac466", 97),
+        "eaab520009b972fb278a2ecdadb80661031aac7d14cda8b23b6a89eefe1ddd1c", 221),
 }
 
 

@@ -9,6 +9,10 @@ Versionierung: [Semantic Versioning](https://semver.org/lang/de/)
 
 ## [Unreleased]
 
+### Behoben
+- `SHA256SUMS.txt` lässt sich jetzt auch unter Linux und Git Bash mit
+  `sha256sum -c` prüfen.
+
 ---
 
 ## [1.14.1] — 2026-12-26

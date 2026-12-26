@@ -53,8 +53,8 @@ jobs:
       - name: SHA256SUMS
         shell: pwsh
         run: |
-          (Get-FileHash dist/VoZii.exe -Algorithm SHA256).Hash.ToLower() + " *VoZii.exe" |
-            Out-File dist/SHA256SUMS.txt -Encoding ascii
+          (Get-FileHash dist/VoZii.exe -Algorithm SHA256).Hash.ToLower() + " *VoZii.exe`n" |
+            Out-File dist/SHA256SUMS.txt -Encoding ascii -NoNewline  # LF, sonst scheitert sha256sum -c
           Get-Content dist/SHA256SUMS.txt
       - name: Upload release asset
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3

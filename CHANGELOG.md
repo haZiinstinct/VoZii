@@ -9,9 +9,32 @@ Versionierung: [Semantic Versioning](https://semver.org/lang/de/)
 
 ## [Unreleased]
 
+---
+
+## [1.15.0] — 2026-12-26
+
 ### Behoben
+- **Parakeet startete in 1.14.0 und 1.14.1 nicht:** Beim Verkleinern der `.exe`
+  waren Dateien weggefallen, die `onnx-asr` beim Laden braucht.
+- **Parakeet ließ sich nicht mehr herunterladen (HTTP 404):** Die fest
+  hinterlegte Modell-Revision wurde auf Hugging Face entfernt.
+- **Die Korrektur beantwortete Diktate, statt sie zu korrigieren:** Aus „Ja, genau
+  so.“ wurde „Das ist großartig! Ich bin froh, dass ich helfen konnte …“. Neues
+  Modell, neuer Prompt, und weicht das Ergebnis zu stark vom Diktat ab, fügt
+  VoZii den Rohtext ein.
 - `SHA256SUMS.txt` lässt sich jetzt auch unter Linux und Git Bash mit
   `sha256sum -c` prüfen.
+
+### Geändert
+- **Parakeet erkennt genauer und schneller:** neuer ONNX-Export von Parakeet v3.
+  Auf 347 deutschen Testaufnahmen (FLEURS) sinkt die Wortfehlerrate von 7,6 %
+  auf 5,6 %. Wer Parakeet schon nutzt, lädt das Modell nach dem Update einmalig
+  neu (~660 MB).
+- **Korrektur mit `gemma4:e2b` statt `llama3.2:1b`** (~4,6 GB). Wer die Korrektur
+  schon nutzt, klickt nach dem Update in den Einstellungen einmal auf
+  „Korrektur“, um das Modell zu laden. Der Kontext ist auf 8.192 Token begrenzt
+  und spart so Grafikspeicher.
+- `onnx-asr` 0.13.0 und ONNX Runtime 1.32.0.
 
 ---
 

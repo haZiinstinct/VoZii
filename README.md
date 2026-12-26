@@ -7,7 +7,7 @@
 <p><b>Local AI voice-to-text for Windows.</b><br />
 Hold a hotkey, speak, and your words are typed at the cursor — powered by
 whisper.cpp, GPU-accelerated, and <b>100&nbsp;% offline</b>. No cloud, no API keys,
-no account. One 40&nbsp;MB file.</p>
+no account. One 43&nbsp;MB file.</p>
 
 <p>
   <a href="https://github.com/haZiinstinct/VoZii/releases/latest"><img alt="Download VoZii.exe" src="https://img.shields.io/badge/%E2%AC%87%20download-VoZii.exe-00d4ff?style=for-the-badge&labelColor=0a0a0f" /></a>
@@ -15,7 +15,7 @@ no account. One 40&nbsp;MB file.</p>
 
 <p>
   <a href="https://github.com/haZiinstinct/VoZii/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/haZiinstinct/VoZii/actions/workflows/ci.yml/badge.svg" /></a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.14.1-00d4ff?labelColor=0a0a0f" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.15.0-00d4ff?labelColor=0a0a0f" />
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-00d4ff?labelColor=0a0a0f" />
   <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12+-00d4ff?labelColor=0a0a0f&logo=python&logoColor=white" />
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-00d4ff?labelColor=0a0a0f&logo=windows&logoColor=white" />
@@ -33,7 +33,7 @@ IDE, a form field. Press and hold your hotkey, talk, let go: the transcription l
 right at the cursor. The Whisper model runs **on your own machine**, so nothing you
 say ever leaves it — no upload, no subscription, no waiting on a server.
 
-It ships as a **single 40&nbsp;MB `.exe`**. No Python to install, no runtime to set up.
+It ships as a **single 43&nbsp;MB `.exe`**. No Python to install, no runtime to set up.
 It's built to stay light: idle in the tray it uses **~85&nbsp;MB of RAM**. The speech model
 loads while you speak and is unloaded again after 30 minutes without dictation (or stays
 loaded permanently, if you prefer). An optional local LLM (via [Ollama](https://ollama.com))
@@ -58,7 +58,7 @@ can correct spelling and grammar — still 100&nbsp;% offline.
 - 🧠 **Optional AI correction** — a small local Ollama model fixes spelling, grammar and filler words
 - 🛡️ **Verified downloads** — models and binaries are checked against pinned SHA-256 hashes before they run
 - 🩺 **Self-healing** — a watchdog re-arms the global hotkey and reopens the microphone stream if Windows drops either, so long sessions don't need a restart
-- 📦 **Single 40&nbsp;MB file** — no installer, no dependencies, dark UI in the haZii design language
+- 📦 **Single 43&nbsp;MB file** — no installer, no dependencies, dark UI in the haZii design language
 
 ## 🖼️ Screenshots
 
@@ -96,7 +96,7 @@ or `ERR: MIC` / `RECOGNITION FAILED` — plus a live timer and level bars while 
 | 🖥️ **Compute** | NVIDIA CUDA · AMD Vulkan · CPU (Parakeet or whisper.cpp) — auto-detected and cached |
 | 🎚️ **Decoding** | **Fast** (greedy) for everyday use · **Accurate** (beam search) when it matters |
 | 🔧 **Extras** | Persistent audio stream (no clipped first syllable) · microphone level test · autostart with Windows |
-| 🆕 **v1.14** | **40&nbsp;MB single `.exe`** (10&nbsp;MB slimmer) · ~2&nbsp;s faster settings launch · **Bluetooth idle mic release** · **Win&nbsp;11 clipboard privacy** · live timer &amp; 4-bar level meter in overlay |
+| 🆕 **v1.15** | **Parakeet** more accurate (German word error rate 7.6&nbsp;% → 5.6&nbsp;%) and faster · **AI correction** with a new model that only corrects and never answers your dictation |
 
 ## 🚀 Get VoZii
 
@@ -135,8 +135,9 @@ Full guide with log locations and more cases: **[docs/TROUBLESHOOTING.md](docs/T
 
 VoZii can correct transcripts with a **local** LLM through [Ollama](https://ollama.com) —
 no text ever leaves your machine. Deliberately minimal: one mode, one small model
-(`llama3.2:1b`, ~1.3&nbsp;GB). It fixes spelling, grammar, punctuation and filler words
-and rewords nothing else.
+(`gemma4:e2b`, ~4.6&nbsp;GB). It fixes spelling, grammar, punctuation and filler words
+and rewords nothing else. If the model ever answers a dictation instead of correcting it,
+VoZii notices and inserts the raw transcript.
 
 Just pick **Correct**: if needed, VoZii installs Ollama itself (signature-checked), starts it
 and downloads the model — with live progress and a cancel button. Afterwards VoZii also

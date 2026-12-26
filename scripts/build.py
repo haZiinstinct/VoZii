@@ -35,7 +35,8 @@ VSVersionInfo(
 # beim Onefile-Entpacken (schnellerer Kaltstart):
 # - PIL: VoZii zeichnet nur ein 64x64-Tray-Icon -> kein _avif (4,1 MB), _webp, _imagingcms
 # - onnx_asr: Parakeet auf CPU nutzt NemoPreprocessorNumpy (fbanks.npz) -> keine
-#   28 ungenutzten whisper/kaldi/gigaam/nemo80/resample-ONNX-Dateien (~3,6 MB)
+#   ungenutzten whisper/kaldi/gigaam/nemo80-ONNX-Dateien (~3,6 MB). Die
+#   resample_*_16.onnx laedt onnx-asr dagegen immer beim Modellstart.
 # - _sounddevice_data: keine 32-Bit-PortAudio-DLL auf x64
 # - _tcl_data/_tk_data: keine tzdata/msgs/demos (~600 Einzeldateien)
 _SPEC_TEMPLATE = """\
@@ -114,7 +115,8 @@ def _keep_data(entry):
     name = entry[0].replace('\\\\', '/').lower()
     if 'onnx_asr/preprocessors/data/' in name:
         fname = name.rsplit('/', 1)[-1]
-        return fname in ('fbanks.npz', 'nemo128.onnx')
+        return (fname in ('fbanks.npz', 'nemo128.onnx')
+                or fname.startswith('resample_') and fname.endswith('_16.onnx'))
     if name.startswith('_tcl_data/tzdata/') or name.startswith('_tcl_data/msgs/'):
         return False
     if name.startswith('_tk_data/demos/') or name.startswith('_tk_data/msgs/'):

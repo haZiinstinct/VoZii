@@ -11,6 +11,14 @@ Versionierung: [Semantic Versioning](https://semver.org/lang/de/)
 
 ---
 
+## [1.14.1] — 2026-12-26
+
+### Geändert
+- VoZii verweist im Programm, in den Dateieigenschaften und im README auf die
+  neue Adresse **hazii.de**.
+
+---
+
 ## [1.14.0] — 2026-11-27
 
 Großes Qualitäts-, Tempo- und Sparsamkeits-Update.
